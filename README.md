@@ -15,17 +15,11 @@ A small Windows 11/10 widget that shows your Claude rate limits right in the tas
 | --- | --- |
 | ![Right-click menu with the Show submenu](docs/menu.png) | ![Minimal layout](docs/minimal.png) |
 
-Inspired by [usage-monitor-for-claude](https://github.com/jens-duttke/usage-monitor-for-claude), and uses the same data source: the OAuth token Claude Code stores in `%USERPROFILE%\.claude\.credentials.json` (or `CLAUDE_CONFIG_DIR`) and `https://api.anthropic.com/api/oauth/usage`. The token is only ever sent to `api.anthropic.com`, in the Authorization header. The only other host it contacts is GitHub, for the [update check](#updates).
+Inspired by [usage-monitor-for-claude](https://github.com/jens-duttke/usage-monitor-for-claude), and uses the same data source: the OAuth token Claude Code stores in `%USERPROFILE%\.claude\.credentials.json` (or `CLAUDE_CONFIG_DIR`) and `https://api.anthropic.com/api/oauth/usage`. The token is only ever sent to `api.anthropic.com`, in the Authorization header. The only other host it contacts is GitHub, for the [update check](#updates). The [privacy policy](PRIVACY.md) has the details.
 
 ## Download
 
 Get `ClaudeTaskbarUsage.exe` from the [latest release](https://github.com/rodrigohpalmeirim/claude-taskbar-usage/releases/latest). It's a single portable exe (under 0.5 MB, no installer, no runtime) that uses about 2–3 MB of private memory while running. Each release also lists the file's SHA-256.
-
-Or install it with [winget](https://learn.microsoft.com/windows/package-manager/) (pending Microsoft's review in [winget-pkgs#450307](https://github.com/microsoft/winget-pkgs/pull/450307)):
-
-```powershell
-winget install RodrigoPalmeirim.ClaudeTaskbarUsage
-```
 
 The exe is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC" the first time: click **More info → Run anyway**.
 
@@ -108,7 +102,7 @@ Limitations: primary taskbar only; vertical taskbars aren't supported.
 
 ## Releasing
 
-Bump `version` in `Cargo.toml`, commit, and push a matching tag. The release workflow builds the exe on GitHub Actions, publishes it with its checksum, and opens a pull request at [winget-pkgs](https://github.com/microsoft/winget-pkgs) for the new version (using the `WINGET_TOKEN` secret and the `rodrigohpalmeirim/winget-pkgs` fork):
+Bump `version` in `Cargo.toml`, commit, and push a matching tag. The release workflow builds the exe on GitHub Actions and publishes it with its checksum:
 
 ```sh
 git tag v0.2.0 && git push origin v0.2.0
